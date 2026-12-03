@@ -13,7 +13,7 @@ depends=('gcc-libs' 'glibc')
 provides=($_pkgname)
 conflicts=($_pkgname)
 source_x86_64=("${pkgname}-${pkgver}.deb::https://github.com/qdrant/qdrant/releases/download/v${pkgver}/qdrant_${pkgver}-1_amd64.deb")
-sha256sums_x86_64=('de7025419690bd9ba4d0611f9804d1bbb11752482fb2af12ba8668bf94dd5296')
+sha256sums_x86_64=('fa009c11e9096f798b1f3efec93f0c928ce07153098b9394e6099835e5881db9')
 
 package() {
   tar -xf data.tar.xz
