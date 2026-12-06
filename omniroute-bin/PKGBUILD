@@ -17,7 +17,7 @@ options=('!strip')
 source=(
   "OmniRoute-${pkgver}.AppImage::https://github.com/diegosouzapw/OmniRoute/releases/download/v${pkgver}/OmniRoute-${pkgver}.AppImage"
 )
-sha256sums=('3ec63b98d6094bbab778b353287bfeec420101044b302fb5d610d93d615e98b9')
+sha256sums=('4aa0dbe5b7e4d257dc233a14b8b005fef6bf0c2a14ff6cdf2abac25d7a629541')
 
 prepare() {
   chmod +x "${srcdir}/OmniRoute-${pkgver}.AppImage"
