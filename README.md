@@ -28,6 +28,10 @@ This repository is the source of truth for AUR packages maintained by **JasonLan
 - [`tabbyml-vulkan-bin`](https://aur.archlinux.org/packages/tabbyml-vulkan-bin) - [repo folder](./tabbyml-vulkan-bin) - [upstream repo](https://github.com/TabbyML/tabby)
 - [`youtube-dl-gui`](https://aur.archlinux.org/packages/youtube-dl-gui) - [repo folder](./youtube-dl-gui) - [upstream repo](https://github.com/StefanLobbenmeier/youtube-dl-gui)
 
+## Automated package updates
+
+Renovate refreshes checksums and `.SRCINFO` before submitting package updates. The `updpkgsums` PR check regenerates both and fails if the committed metadata differs. Renovate waits for successful checks before automerging package updates.
+
 ## References   
 
 - [AUR](https://wiki.archlinux.org/title/Arch_User_Repository)

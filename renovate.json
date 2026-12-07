@@ -34,7 +34,7 @@
       "internalChecksFilter": "strict",
       "automerge": true,
       "automergeType": "pr",
-      "platformAutomerge": true,
+      "platformAutomerge": false,
       "schedule": [
         "at any time"
       ],
@@ -56,19 +56,18 @@
       "respectLatest": false
     },
     {
-      "matchDatasources": [
-        "custom.chrome-for-testing",
-        "git-refs"
+      "matchManagers": [
+        "custom.regex"
       ],
       "postUpgradeTasks": {
         "commands": [
           "bash .github/scripts/renovate-refresh-aur-package.sh {{{packageFileDir}}}"
         ],
         "fileFilters": [
-          "{{{packageFileDir}}}/PKGBUILD",
-          "{{{packageFileDir}}}/.SRCINFO"
+          "*/PKGBUILD",
+          "*/.SRCINFO"
         ],
-        "executionMode": "branch"
+        "executionMode": "update"
       }
     }
   ],
