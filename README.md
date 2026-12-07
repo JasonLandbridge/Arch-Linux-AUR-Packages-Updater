@@ -32,6 +32,8 @@ This repository is the source of truth for AUR packages maintained by **JasonLan
 
 Renovate refreshes checksums and `.SRCINFO` before submitting package updates. The `updpkgsums` PR check regenerates both and fails if the committed metadata differs. Renovate waits for successful checks before automerging package updates.
 
+AUR publishing retries transient SSH disconnects during `git push` for up to one hour. Authentication failures and rejected pushes fail immediately.
+
 ## References   
 
 - [AUR](https://wiki.archlinux.org/title/Arch_User_Repository)
