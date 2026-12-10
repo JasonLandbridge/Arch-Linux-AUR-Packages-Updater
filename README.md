@@ -10,7 +10,6 @@ This repository is the source of truth for AUR packages maintained by **JasonLan
 - [`github-mcp-server-bin`](https://aur.archlinux.org/packages/github-mcp-server-bin) - [repo folder](./github-mcp-server-bin) - [upstream repo](https://github.com/github/github-mcp-server)
 - [`hadolint-bin`](https://aur.archlinux.org/packages/hadolint-bin) - [repo folder](./hadolint-bin) - [upstream repo](https://github.com/hadolint/hadolint)
 - [`hadolint-git`](https://aur.archlinux.org/packages/hadolint-git) - [repo folder](./hadolint-git) - [upstream repo](https://github.com/hadolint/hadolint)
-- [`mcp-linker-bin`](https://aur.archlinux.org/packages/mcp-linker-bin) - [repo folder](./mcp-linker-bin) - [upstream repo](https://github.com/milisp/mcp-linker)
 - [`mcp-manager-bin`](https://aur.archlinux.org/packages/mcp-manager-bin) - [repo folder](./mcp-manager-bin) - [upstream repo](https://github.com/Brightwing-Systems-LLC/mcp-manager)
 - [`mcpproxy-bin`](https://aur.archlinux.org/packages/mcpproxy-bin) - [repo folder](./mcpproxy-bin) - [upstream repo](https://github.com/smart-mcp-proxy/mcpproxy-go)
 - [`omniroute-bin`](https://aur.archlinux.org/packages/omniroute-bin) - [repo folder](./omniroute-bin) - [upstream repo](https://github.com/diegosouzapw/OmniRoute)
