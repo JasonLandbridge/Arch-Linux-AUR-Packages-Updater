@@ -145,7 +145,7 @@ jobs:
 
       - name: Commit
         if: ${{ env.pkgdirs != '' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.event.pull_request.head.ref, 'renovate-selfhosted/'))) }}
-        uses: stefanzweifel/git-auto-commit-action@4dc6a2eaa28d93d9006234eba20f1ae71db6dced # v7.3.0
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           file_pattern: '*/PKGBUILD */.SRCINFO'
           commit_message: 'chore: refresh PKGBUILD checksums and SRCINFO'
