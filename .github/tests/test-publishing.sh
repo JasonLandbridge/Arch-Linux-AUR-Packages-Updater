@@ -230,6 +230,45 @@ test_find_package_artifacts_lists_pkg_tar_zst_only() {
   assert_equals "$expected" "$output"
 }
 
+test_aur_push_retries_only_transient_ssh_errors() (
+  local attempt_file status output
+  attempt_file=$(mktemp)
+  trap 'rm -f "$attempt_file"' EXIT
+  export attempt_file
+
+  git() {
+    if [[ "$*" != 'push -v aur master' ]]; then
+      return 99
+    fi
+    if [[ "$failure" == permanent ]]; then
+      printf 'Permission denied (publickey).\n' >&2
+      return 128
+    fi
+    if [[ ! -s "$attempt_file" ]]; then
+      printf 'Connection closed by 209.126.35.78 port 22\n' >&2
+      return 128
+    fi
+    printf 'master -> master\n'
+  }
+  sleep() {
+    [[ "$1" == 60 ]] || return 99
+    printf 'retry\n' >>"$attempt_file"
+  }
+  export -f git sleep
+
+  output=$(failure=transient bash "$REPO_ROOT/.github/scripts/push-aur-with-retry.sh" push -v aur master 2>&1) || return 1
+  assert_contains 'master -> master' "$output"
+  assert_equals 'retry' "$(cat "$attempt_file")"
+
+  : >"$attempt_file"
+  status=0
+  output=$(failure=permanent bash "$REPO_ROOT/.github/scripts/push-aur-with-retry.sh" push -v aur master 2>&1) || status=$?
+  assert_equals 128 "$status"
+  assert_contains 'Permission denied (publickey).' "$output"
+  assert_equals '' "$(cat "$attempt_file")"
+)
+
+run_test "retries AUR SSH disconnects but not authentication failures" test_aur_push_retries_only_transient_ssh_errors
 run_test "selects AUR by default" test_selects_aur_by_default
 run_test "selects private when .private exists" test_selects_private_when_marker_exists
 run_test "private config required only by private publisher" test_private_config_is_only_required_by_private_publisher
