@@ -49,6 +49,7 @@ jobs:
           checkout_ref = os.environ.get("GITHUB_REF_NAME", "")
           verify_sha = os.environ["GITHUB_SHA"]
           details_url = f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          pull_requests = []
 
           with open(os.environ["GITHUB_EVENT_PATH"], "r", encoding="utf-8") as event_file:
               event = json.load(event_file)
@@ -77,12 +78,14 @@ jobs:
               else:
                   verify_sha = workflow_run.get("head_sha")
                   checkout_ref = verify_sha or workflow_run.get("head_branch")
+          is_pull_request = event_name == "workflow_run" and bool(pull_requests)
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"checkout_repo={checkout_repo}\n")
               output.write(f"checkout_ref={checkout_ref}\n")
               output.write(f"verify_sha={verify_sha}\n")
               output.write(f"details_url={details_url}\n")
+              output.write(f"is_pull_request={str(is_pull_request).lower()}\n")
           PY
 
       - name: Mark verification pending
@@ -143,6 +146,8 @@ jobs:
         id: verify
         continue-on-error: true
         shell: bash
+        env:
+          IS_PULL_REQUEST: ${{ steps.target.outputs.is_pull_request }}
         run: |
           set -euxo pipefail
 
@@ -151,12 +156,12 @@ jobs:
             useradd --create-home --shell /bin/bash "$build_user"
           fi
 
-          # Only verify packages changed in the triggering commit/PR
+          # Only verify packages changed in the triggering commit/PR.
           git fetch origin main --depth=20
-          pkgdirs=($(git diff --name-only origin/main...HEAD -- '*/PKGBUILD' '*/' '.SRCINFO' 2>/dev/null | sed -E 's|/[^/]+$||' | sort -u || true))
+          mapfile -t pkgdirs < <(git diff --name-only origin/main...HEAD -- '*/PKGBUILD' '*/' '.SRCINFO' 2>/dev/null | sed -E 's|/[^/]+$||' | sort -u || true)
 
-          # Fallback: if no changed packages detected (main push), verify all
-          if [[ ${#pkgdirs[@]} -eq 0 ]]; then
+          # Main-branch runs have no PR diff; verify all packages. Workflow-only PRs have none to verify.
+          if [[ ${#pkgdirs[@]} -eq 0 && "$IS_PULL_REQUEST" != "true" ]]; then
             pkgdirs=(*/PKGBUILD)
             pkgdirs=("${pkgdirs[@]%/PKGBUILD}")
           fi

@@ -15,7 +15,6 @@ on:
           - sefirah-bin
           - reaparr-bin
           - reaparr-dev-bin
-          - mcp-linker-bin
           - mcp-manager-bin
           - github-mcp-server-bin
           - chrome-for-testing-bin
