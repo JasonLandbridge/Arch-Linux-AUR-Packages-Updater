@@ -5,6 +5,11 @@ on:
     # Keep ten-minute scans off the busiest cron boundaries.
     - cron: '7-59/10 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - verify-pkgbuild
+    types:
+      - completed
 
 concurrency:
   group: renovate
@@ -12,6 +17,7 @@ concurrency:
 
 jobs:
   check-update:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,6 +26,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Self-hosted Renovate
         uses: renovatebot/github-action@79dc0ba74dc3de28db0a7aeb1d0b95d5bf5fde2a # v46.1.13

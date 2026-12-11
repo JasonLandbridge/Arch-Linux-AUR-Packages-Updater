@@ -29,7 +29,7 @@ This repository is the source of truth for AUR packages maintained by **JasonLan
 
 ## Automated package updates
 
-Renovate refreshes checksums and `.SRCINFO` before submitting package updates. The `updpkgsums` PR check regenerates both and fails if the committed metadata differs. Renovate waits for successful checks before automerging package updates.
+Renovate refreshes checksums and `.SRCINFO` before submitting package updates. The `updpkgsums` PR check regenerates both and fails if the committed metadata differs. All Renovate update types are eligible for automatic merging after successful checks. Successful `verify-pkgbuild` runs trigger Renovate immediately; the schedule also scans for new updates. Branch protection requires both `verify` and `updpkgsums` before merging.
 
 AUR publishing retries transient SSH disconnects during `git push` for up to one hour. Authentication failures and rejected pushes fail immediately.
 

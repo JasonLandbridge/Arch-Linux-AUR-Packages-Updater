@@ -15,6 +15,9 @@
     "at any time"
   ],
   "dependencyDashboardApproval": false,
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": false,
   "packageRules": [
     {
       "matchManagers": [
@@ -32,9 +35,6 @@
       "dependencyDashboardApproval": false,
       "minimumReleaseAge": "0 days",
       "internalChecksFilter": "strict",
-      "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false,
       "schedule": [
         "at any time"
       ],
