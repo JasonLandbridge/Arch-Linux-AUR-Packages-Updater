@@ -1,6 +1,6 @@
 pkgbase = qdrant-bin
 	pkgdesc = Vector Database for the next generation of AI applications
-	pkgver = 1.20.3
+	pkgver = 1.20.4
 	pkgrel = 1
 	url = https://qdrant.tech
 	arch = x86_64
@@ -9,7 +9,7 @@ pkgbase = qdrant-bin
 	depends = glibc
 	provides = qdrant
 	conflicts = qdrant
-	source_x86_64 = qdrant-bin-1.20.3.deb::https://github.com/qdrant/qdrant/releases/download/v1.20.3/qdrant_1.20.3-1_amd64.deb
-	sha256sums_x86_64 = fa009c11e9096f798b1f3efec93f0c928ce07153098b9394e6099835e5881db9
+	source_x86_64 = qdrant-bin-1.20.4.deb::https://github.com/qdrant/qdrant/releases/download/v1.20.4/qdrant_1.20.4-1_amd64.deb
+	sha256sums_x86_64 = ffd232419cc84473c7d8747e4f37167e6c6ff73eb327c96f21b1c734ec0a0cd9
 
 pkgname = qdrant-bin
