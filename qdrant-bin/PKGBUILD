@@ -3,7 +3,7 @@
 
 _pkgname=qdrant
 pkgname="${_pkgname}-bin"
-pkgver=1.20.4 # renovate: datasource=github-releases depName=qdrant/qdrant versioning=semver-coerced extractVersion=^v?(?<version>.*)$
+pkgver=1.21.0 # renovate: datasource=github-releases depName=qdrant/qdrant versioning=semver-coerced extractVersion=^v?(?<version>.*)$
 pkgrel=1
 pkgdesc="Vector Database for the next generation of AI applications"
 arch=('x86_64')
@@ -13,7 +13,7 @@ depends=('gcc-libs' 'glibc')
 provides=($_pkgname)
 conflicts=($_pkgname)
 source_x86_64=("${pkgname}-${pkgver}.deb::https://github.com/qdrant/qdrant/releases/download/v${pkgver}/qdrant_${pkgver}-1_amd64.deb")
-sha256sums_x86_64=('ffd232419cc84473c7d8747e4f37167e6c6ff73eb327c96f21b1c734ec0a0cd9')
+sha256sums_x86_64=('ec6854e9544c1be5aa618d4f7ef63435015ee55f78bcee3e7eb006928d765051')
 
 package() {
   tar -xf data.tar.xz
