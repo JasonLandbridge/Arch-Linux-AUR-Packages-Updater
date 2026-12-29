@@ -58,6 +58,16 @@
       "respectLatest": false
     },
     {
+      "matchFileNames": [
+        "reaparr-dev-bin/PKGBUILD"
+      ],
+      "matchPackageNames": [
+        "Reaparr/Reaparr"
+      ],
+      "additionalBranchPrefix": "dev-",
+      "commitMessageTopic": "reaparr-dev-bin"
+    },
+    {
       "matchManagers": [
         "custom.regex"
       ],
